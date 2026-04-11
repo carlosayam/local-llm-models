@@ -1,0 +1,8 @@
+ibm/granite4:tiny-h     566b725534ea    4.2 GB    3 weeks ago     
+gemma3-flat:latest      73c2c4240c23    8.9 GB    5 weeks ago     
+customsql:latest        f7c42dc1a65e    9.0 GB    5 weeks ago     
+qwen2.5-coder:14b       9ec8897f747e    9.0 GB    5 weeks ago     
+rnj-1:8b                d20e29ab8d0f    5.1 GB    7 weeks ago     
+devstral-small-2:24b    24277f07f62d    15 GB     2 months ago    
+gemma3:12b-it-qat       5d4fa005e7bb    8.9 GB    5 months ago    
+
