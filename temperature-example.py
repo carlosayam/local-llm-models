@@ -78,16 +78,32 @@ def get_current_weather(city: str, state: str) -> WeatherData | str:
         raise ValueError(f"Invalid city: {city}")
 
 
+def subtract(a: int, b: int) -> int:
+    """
+    Calculates the difference between two numbers.
+
+    Args:
+      a: The first number
+      b: The second number
+
+    Return:
+        the difference between the two numbers, a - b
+    """
+    return a - b
+
+
 TOOLS = dict(
     get_current_weather=get_current_weather,
+    subtract=subtract,
 )
 
 @click.command()
-@click.option('--model', default='gemma4')
+@click.option('--model', default='gemma4:e4b')
 def main(model):
     fun1_schema = get_json_schema(get_current_weather)
     fun1_schema['function']['return']['description'] = inspect.getdoc(WeatherData) + " or error message."
-    tools = [fun1_schema]
+    fun2_schema = get_json_schema(subtract)
+    tools = [fun1_schema, fun2_schema]
     messages = []
     print('What can I do for you?')
     while True:
