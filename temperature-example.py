@@ -17,9 +17,10 @@ from openai.types.chat.chat_completion_message_tool_call import ChatCompletionMe
 
 from transformers.utils import get_json_schema
 
-
-openai.base_url = "http://localhost:11434/v1/"
-openai.api_key = ''
+# run
+# $ unsloth run --model unsloth/gemma-4-12b-it-GGUF:UD-Q5_K_XL
+openai.base_url = "http://localhost:8888/v1/"
+openai.api_key = 'sk-unsloth-431bb98bfa273449c5606ff6d10f9e90'
 
 #
 # -- Tools available to the Agent
@@ -98,7 +99,7 @@ TOOLS = dict(
 )
 
 @click.command()
-@click.option('--model', default='gemma4:e4b')
+@click.option('--model', default='openai/unsloth/gemma-4-12b-it-GGUF')
 def main(model):
     fun1_schema = get_json_schema(get_current_weather)
     fun1_schema['function']['return']['description'] = inspect.getdoc(WeatherData) + " or error message."
@@ -143,6 +144,7 @@ def call_model(model: str, tools: List[Any], messages: list[dict[str, Any]], too
     for completion in response.choices:
         tool_calls = getattr(completion.message, 'tool_calls', [])
         if tool_calls:
+            messages.append(completion.message)
             resend = process_tool_calls(tool_calls, messages, tool_cache)
         else:
             message = completion.message.content
@@ -177,11 +179,6 @@ def process_tool_calls(tool_calls, messages, tool_cache):
         print(tool_call.type, function_name, '(', tool_call.function.arguments, '):\n', answer, '\n')
         resend = True
         tool_cache[cache_key] = answer
-        messages.append({
-            'role': 'assistant',
-            'tool_call_id': tool_call.id,
-            'tool_calls': [{'function': {'name': function_name, 'arguments': arguments}}],
-        })
         messages.append({
             'role': 'tool',
             'tool_call_id': tool_call.id,
